@@ -11,11 +11,11 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/a/shop", label: "Shop" },
-  { href: "/a/services", label: "Technical Services" },
-  { href: "/a/laundry", label: "Laundry" },
-  { href: "/a/about", label: "About" },
-  { href: "/a/contact", label: "Contact" },
+  { href: "/shop", label: "Shop" },
+  { href: "/services", label: "Technical Services" },
+  { href: "/laundry", label: "Laundry" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function HeaderA() {
@@ -32,7 +32,7 @@ export function HeaderA() {
       </p>
       <div className="border-b border-line bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
-          <Link href="/a" className="flex items-center gap-2.5" aria-label="Afri General home">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Afri General home">
             <Image src="/brand/afri-logo.png" alt="" width={44} height={35} className="h-9 w-auto" />
             <span className="font-display text-xl font-bold tracking-tight text-ink">
               Afri<span className="text-brand-deep"> General</span>
@@ -72,7 +72,7 @@ export function HeaderA() {
               {site.phoneDisplay}
             </a>
             <Link
-              href="/a/cart"
+              href="/cart"
               aria-label={`Cart, ${count} items`}
               className="relative grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-brand-tint"
             >

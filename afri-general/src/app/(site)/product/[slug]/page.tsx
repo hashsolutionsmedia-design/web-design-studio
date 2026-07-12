@@ -34,11 +34,11 @@ export default async function ProductPageA({ params }: { params: Promise<{ slug:
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-ink-soft">
-        <Link href="/a/shop" className="hover:text-brand-strong">Shop</Link>
+        <Link href="/shop" className="hover:text-brand-strong">Shop</Link>
         {hit && (
           <>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href={`/a/shop/${hit.group.id}`} className="hover:text-brand-strong">
+            <Link href={`/shop/${hit.group.id}`} className="hover:text-brand-strong">
               {hit.group.name}
             </Link>
           </>
@@ -107,7 +107,7 @@ export default async function ProductPageA({ params }: { params: Promise<{ slug:
           )}
 
           <div className="mt-7">
-            <AddToCart product={product} cartHref="/a/cart" />
+            <AddToCart product={product} cartHref="/cart" />
           </div>
 
           <ul className="mt-8 space-y-3 rounded-card border border-line bg-surface-warm p-5 text-sm">

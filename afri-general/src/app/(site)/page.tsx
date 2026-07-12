@@ -1,102 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, Droplets, Laptop, MapPin, ShieldCheck, Sparkles, Truck, Wrench,
+  ArrowRight, BadgeCheck, MapPin, ShieldCheck, Sparkles, Truck, Wrench,
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
+import { HeroA } from "@/designs/a/Hero";
 import { ProductCardA } from "@/designs/a/ProductCard";
-import { featuredProducts, productBySlug, productsForDivision } from "@/lib/catalog";
+import { featuredProducts, productBySlug, productsForDivision, type Product } from "@/lib/catalog";
 import { site, trustPoints } from "@/lib/site";
-import { waGeneral, waLaundry, waTechnician } from "@/lib/whatsapp";
+import { waLaundry, waTechnician } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons";
+
+const HERO_ROTATION = [
+  "649l-side-by-side-refrigerator-smart-inverter-compressor",
+  "lg-83-oled-b4-4k-smart-tv-2024",
+  "f4v9bdp2ee12kg-8kg-front-load-washer-dryer-ai-dd-steam-turbowash",
+  "shell-gear-oil-spirax-s2g-90-4l",
+];
 
 export default function HomeA() {
   const featured = featuredProducts(8);
-  const heroProduct =
-    productBySlug("649l-side-by-side-refrigerator-smart-inverter-compressor") ?? featured[0];
+  const heroProducts = HERO_ROTATION.map((s) => productBySlug(s)).filter(
+    (p): p is Product => Boolean(p?.image),
+  );
   const lgCount = productsForDivision("lg").length;
   const lubricant = productsForDivision("lubricants")[0];
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-cream">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-tint blur-3xl"
-        />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
-          <div>
-            <Reveal>
-              <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-strong">
-                <ShieldCheck className="h-4 w-4" />
-                Sole authorized LG agent · South Sudan
-              </p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
-                Original quality,
-                <br />
-                <span className="text-brand-deep">every single time.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
-                Genuine LG electronics, HP computing and Shell lubricants — imported through
-                official channels, backed by real warranties, and installed free in Juba by our
-                own technicians.
-              </p>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/a/shop"
-                  className="inline-flex h-12 items-center gap-2 rounded-button bg-brand-deep px-7 text-sm font-bold text-white shadow-punch transition-all hover:brightness-110"
-                >
-                  Shop genuine products <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={waGeneral()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center gap-2 rounded-button border-2 border-[#25D366] bg-white px-6 text-sm font-bold text-ink transition-colors hover:bg-[#25D366]/10"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp us
-                </a>
-              </div>
-            </Reveal>
-            <Reveal delay={0.32}>
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-semibold text-ink-soft">
-                <span className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-brand-deep" /> LG Electronics</span>
-                <span className="flex items-center gap-2"><Laptop className="h-4 w-4 text-brand-deep" /> HP Computing</span>
-                <span className="flex items-center gap-2"><Droplets className="h-4 w-4 text-brand-deep" /> Shell Lubricants</span>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal from="left" delay={0.15} className="relative">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-md">
-              <div className="absolute inset-x-6 bottom-0 top-10 rounded-[2.5rem] bg-brand-tint" />
-              {heroProduct?.image && (
-                <Image
-                  src={heroProduct.image}
-                  alt={heroProduct.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  className="object-contain drop-shadow-2xl"
-                />
-              )}
-              <div className="absolute -left-2 bottom-8 rounded-card border border-line bg-white/95 px-4 py-3 shadow-lift backdrop-blur">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">Featured</p>
-                <p className="mt-0.5 max-w-56 text-sm font-bold leading-snug text-ink line-clamp-2">
-                  {heroProduct?.name}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <HeroA products={heroProducts.length > 0 ? heroProducts : featured.slice(0, 4)} />
 
       {/* Trust stats band */}
       <section className="border-y border-line bg-white">
@@ -131,19 +63,19 @@ export default function HomeA() {
         <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             {
-              href: "/a/shop#lg",
+              href: "/shop#lg",
               title: "LG Electronics & Appliances",
               body: "Refrigerators, washers, OLED TVs, air conditioners and more — South Sudan’s only authorized LG source.",
               image: productBySlug("410l-top-freezer-refrigerator-inverter-linear-compressor")?.image,
             },
             {
-              href: "/a/shop#hp",
+              href: "/shop#hp",
               title: "HP Computers & Printing",
               body: "Laptops, printers and original consumables for offices, NGOs and homes — with genuine HP warranty.",
               image: "/products/hp-placeholder-laptop.svg",
             },
             {
-              href: "/a/shop#lubricants",
+              href: "/shop#lubricants",
               title: "Shell Oils & Lubricants",
               body: "Rimula, Spirax and Tellus in sealed original packaging for fleets, generators and industry.",
               image: lubricant?.image,
@@ -187,7 +119,7 @@ export default function HomeA() {
               <p className="text-xs font-bold uppercase tracking-widest text-brand-strong">Hand-picked</p>
               <h2 className="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">Featured this week</h2>
             </div>
-            <Link href="/a/shop" className="group inline-flex items-center gap-1.5 text-sm font-bold text-brand-strong">
+            <Link href="/shop" className="group inline-flex items-center gap-1.5 text-sm font-bold text-brand-strong">
               View all products
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -219,7 +151,7 @@ export default function HomeA() {
                 is sealed, traceable and fully backed.
               </p>
               <Link
-                href="/a/about"
+                href="/about"
                 className="mt-7 inline-flex h-11 items-center gap-2 rounded-button border border-white/25 px-6 text-sm font-bold text-white transition-colors hover:border-brand hover:text-brand"
               >
                 Our story <ArrowRight className="h-4 w-4" />
@@ -257,7 +189,7 @@ export default function HomeA() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/a/services"
+                  href="/services"
                   className="inline-flex h-11 items-center gap-2 rounded-button bg-brand-deep px-6 text-sm font-bold text-white transition-all hover:brightness-110"
                 >
                   Request a technician
@@ -285,7 +217,7 @@ export default function HomeA() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/a/laundry"
+                  href="/laundry"
                   className="inline-flex h-11 items-center gap-2 rounded-button bg-brand-deep px-6 text-sm font-bold text-white transition-all hover:brightness-110"
                 >
                   Book a pickup
@@ -324,7 +256,7 @@ export default function HomeA() {
                 Open in Maps <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                href="/a/contact"
+                href="/contact"
                 className="inline-flex h-11 items-center gap-2 rounded-button border border-line-strong bg-white px-6 text-sm font-semibold text-ink hover:border-brand-deep hover:text-brand-strong"
               >
                 Contact us

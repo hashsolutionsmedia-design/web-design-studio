@@ -36,23 +36,23 @@ export function FooterA() {
         <nav aria-label="Shop">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">Shop</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/a/shop/refrigerators" className="hover:text-brand">Refrigerators</Link></li>
-            <li><Link href="/a/shop/tvs" className="hover:text-brand">TVs</Link></li>
-            <li><Link href="/a/shop/laundry" className="hover:text-brand">Washers & Dryers</Link></li>
-            <li><Link href="/a/shop/air-conditioners" className="hover:text-brand">Air Conditioners</Link></li>
-            <li><Link href="/a/shop/hp-laptops" className="hover:text-brand">HP Laptops</Link></li>
-            <li><Link href="/a/shop/shell-lubricants" className="hover:text-brand">Shell Lubricants</Link></li>
+            <li><Link href="/shop/refrigerators" className="hover:text-brand">Refrigerators</Link></li>
+            <li><Link href="/shop/tvs" className="hover:text-brand">TVs</Link></li>
+            <li><Link href="/shop/laundry" className="hover:text-brand">Washers & Dryers</Link></li>
+            <li><Link href="/shop/air-conditioners" className="hover:text-brand">Air Conditioners</Link></li>
+            <li><Link href="/shop/hp-laptops" className="hover:text-brand">HP Laptops</Link></li>
+            <li><Link href="/shop/shell-lubricants" className="hover:text-brand">Shell Lubricants</Link></li>
           </ul>
         </nav>
 
         <nav aria-label="Company">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">Company</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/a/about" className="hover:text-brand">About Afri General</Link></li>
-            <li><Link href="/a/services" className="hover:text-brand">Technical Services</Link></li>
-            <li><Link href="/a/laundry" className="hover:text-brand">Laundry Shop</Link></li>
-            <li><Link href="/a/contact" className="hover:text-brand">Contact</Link></li>
-            <li><Link href="/a/cart" className="hover:text-brand">Cart</Link></li>
+            <li><Link href="/about" className="hover:text-brand">About Afri General</Link></li>
+            <li><Link href="/services" className="hover:text-brand">Technical Services</Link></li>
+            <li><Link href="/laundry" className="hover:text-brand">Laundry Shop</Link></li>
+            <li><Link href="/contact" className="hover:text-brand">Contact</Link></li>
+            <li><Link href="/cart" className="hover:text-brand">Cart</Link></li>
           </ul>
         </nav>
 

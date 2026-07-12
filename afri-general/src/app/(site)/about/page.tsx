@@ -54,7 +54,7 @@ export default function AboutA() {
               </p>
             </div>
             <Link
-              href="/a/shop"
+              href="/shop"
               className="mt-8 inline-flex h-12 items-center gap-2 rounded-button bg-brand-deep px-7 text-sm font-bold text-white transition-all hover:brightness-110"
             >
               Shop the genuine range <ArrowRight className="h-4 w-4" />

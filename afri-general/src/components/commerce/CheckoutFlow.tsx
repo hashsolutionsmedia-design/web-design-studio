@@ -36,7 +36,7 @@ function Field({
   );
 }
 
-export function CheckoutFlow({ base }: { base: "/a" | "/b" }) {
+export function CheckoutFlow({ base = "" }: { base?: string }) {
   const { items, subtotal, clear } = useCart();
   const provider = getPaymentProvider();
 
@@ -120,7 +120,7 @@ export function CheckoutFlow({ base }: { base: "/a" | "/b" }) {
           </p>
         </div>
         <Link
-          href={base}
+          href={base || "/"}
           className="mt-8 inline-flex h-11 items-center gap-2 rounded-button bg-brand-deep px-6 text-sm font-semibold text-white"
         >
           Back to home <ArrowRight className="h-4 w-4" />

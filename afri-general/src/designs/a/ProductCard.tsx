@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/format";
 export function ProductCardA({ product, eager = false }: { product: Product; eager?: boolean }) {
   return (
     <Link
-      href={`/a/product/${product.slug}`}
+      href={`/product/${product.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-lift"
     >
       <div className="relative aspect-square overflow-hidden bg-white p-6">

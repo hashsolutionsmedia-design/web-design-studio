@@ -65,7 +65,7 @@ export default function LaundryA() {
           <p className="rounded-card border border-line bg-surface-warm px-5 py-4 text-sm text-ink-soft">
             Rates depend on load size and finish — message us for the current price list.
             Running a hotel, clinic or camp?{" "}
-            <Link href="/a/shop/laundry" className="font-semibold text-brand-strong underline underline-offset-4">
+            <Link href="/shop/laundry" className="font-semibold text-brand-strong underline underline-offset-4">
               We also sell and install the commercial machines themselves.
             </Link>
           </p>

@@ -30,9 +30,9 @@ export default async function GroupPageA({ params }: { params: Promise<{ group: 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-ink-soft">
-        <Link href="/a/shop" className="hover:text-brand-strong">Shop</Link>
+        <Link href="/shop" className="hover:text-brand-strong">Shop</Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <Link href={`/a/shop#${hit.division.id}`} className="hover:text-brand-strong">
+        <Link href={`/shop#${hit.division.id}`} className="hover:text-brand-strong">
           {hit.division.shortName}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />

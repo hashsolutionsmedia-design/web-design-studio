@@ -6,23 +6,14 @@ const OUT = new URL("../.e2e-shots", import.meta.url).pathname;
 fs.mkdirSync(OUT, { recursive: true });
 
 const PAGES = [
-  ["chooser", "/"],
-  ["a-home", "/a"],
-  ["a-shop", "/a/shop"],
-  ["a-group-fridges", "/a/shop/refrigerators"],
-  ["a-product", "/a/product/649l-side-by-side-refrigerator-smart-inverter-compressor"],
-  ["a-services", "/a/services"],
-  ["a-laundry", "/a/laundry"],
-  ["a-about", "/a/about"],
-  ["a-contact", "/a/contact"],
-  ["b-home", "/b"],
-  ["b-shop", "/b/shop"],
-  ["b-group-fridges", "/b/shop/refrigerators"],
-  ["b-product", "/b/product/649l-side-by-side-refrigerator-smart-inverter-compressor"],
-  ["b-services", "/b/services"],
-  ["b-laundry", "/b/laundry"],
-  ["b-about", "/b/about"],
-  ["b-contact", "/b/contact"],
+  ["home", "/"],
+  ["shop", "/shop"],
+  ["group-fridges", "/shop/refrigerators"],
+  ["product", "/product/649l-side-by-side-refrigerator-smart-inverter-compressor"],
+  ["services", "/services"],
+  ["laundry", "/laundry"],
+  ["about", "/about"],
+  ["contact", "/contact"],
 ];
 
 const failures = [];
@@ -97,14 +88,13 @@ async function checkoutE2E(designBase, tag) {
   await ctx.close();
 }
 
-await checkoutE2E("/a", "designA");
-await checkoutE2E("/b", "designB");
+await checkoutE2E("", "site");
 
 // price-on-request product: add-to-cart must be absent, WhatsApp enquiry present
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/a/product/hp-pavilion-15`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/product/hp-pavilion-15`, { waitUntil: "networkidle" });
   if (await page.isVisible('button:has-text("Add to cart")'))
     failures.push("price-on-request product shows Add to cart");
   if (!(await page.isVisible('a:has-text("Enquire on WhatsApp")')))

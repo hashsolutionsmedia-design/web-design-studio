@@ -9,7 +9,7 @@ import { waOrder } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 
-export function CartView({ base }: { base: "/a" | "/b" }) {
+export function CartView({ base = "" }: { base?: string }) {
   const { items, subtotal, setQty, remove } = useCart();
 
   if (items.length === 0) {

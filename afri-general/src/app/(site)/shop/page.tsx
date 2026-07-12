@@ -39,7 +39,7 @@ export default function ShopA() {
               return (
                 <StaggerItem key={group.id} className="h-full">
                   <Link
-                    href={`/a/shop/${group.id}`}
+                    href={`/shop/${group.id}`}
                     className="group flex h-full items-center gap-5 rounded-card border border-line bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lift"
                   >
                     <div className="relative h-24 w-24 shrink-0 rounded-2xl bg-surface-warm">
