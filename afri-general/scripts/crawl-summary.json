@@ -1,0 +1,109 @@
+{
+ "productsFound": 161,
+ "carried": 153,
+ "excludedAlcohol": 8,
+ "excludedList": [
+  {
+   "name": "Amarula cream",
+   "slug": "amarula-cream",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "Alize Bleu",
+   "slug": "alize-bleu",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "Absolute vodka blue 37.5ltr",
+   "slug": "absolute-vodka-blue-37-5ltr",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "Absolute vodka blue 1ltr",
+   "slug": "absolute-vodka-blue-1ltr",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "Absolute Vodka 40%",
+   "slug": "absolute-vodka-40",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "Absolut Mango/Citron/Kurrant/Ruby Red/Vanila/Raspberri 1ltrX",
+   "slug": "absolute-mango",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "Aberlour Single Malt 12YO",
+   "slug": "aberlour-single-malt-12yo",
+   "cats": [
+    "liquore"
+   ]
+  },
+  {
+   "name": "8 PM WHISKY",
+   "slug": "8-pm-whisky",
+   "cats": [
+    "liquore"
+   ]
+  }
+ ],
+ "categories": 52,
+ "imagesRequested": 470,
+ "imagesOk": 470,
+ "missingPrice": [
+  "25l-neochef-grill-microwave-oven-easyclean-smart-inverter",
+  "39l-neochef-microwave-convection-oven-easyclean-smart-inverter",
+  "20l-convection-microwave-oven-easyclean-and-i-wave",
+  "42l-neochef-grill-microwave-oven-smart-diagnosis-easyclean-smart-inverter",
+  "lg-50smart-4k-nano",
+  "lg-xboom-xl5s-200w-portable-party-bluetooth-speaker-ipx4-water-resistant-12-hours-of-battery-life",
+  "lg-xboom-on9-super-bass-boost-dj-function",
+  "lg-spd7y-380w-3-1-2ch-meridian-technology-dolby-atmos-soundbar",
+  "7-3-cu-ft-standard-capacity-dryer"
+ ],
+ "missingImage": [],
+ "missingDescription": [
+  "washing-machine",
+  "20l-lg-smart-inverter-solo-microwave-ms2042db-eco-on-energy-saving",
+  "234l-top-freezer-refrigerator-gl-c252slbb-smart-inverter-compressor",
+  "15kg-lg-commercial-washer-fh0c7fd2ms-stackable",
+  "15kg-8kg-lg-front-load-washer-dryer-f0l9dgp2s-ai-dd-steam-turbowash-silver",
+  "10-5kg-7kg-lg-front-load-washer-dryer-f4v5rgp2t-ai-dd-steam-thinq",
+  "9kg-5kg-lg-front-load-washer-dryer-f4r5vgg2e-ai-dd-steam-thinq-wi-fi-black",
+  "14kg-top-load-washer-smart-inverter-motor-turbodrum-smart-motion",
+  "lg-12k-btu-split-air-conditioner-energy-saving-faster-cooling",
+  "lg-18k-btu-dualcool-inverter-split-air-conditioner-energy-saving-faster-cooling",
+  "lg-24k-btu-energy-saving-faster-cooling-dualcool-inverter-air-conditioner",
+  "lg-25l-neochef-solo-microwave-stainless-steel",
+  "net-635l-lg-instaview-door-in-door-fridge-with-uvnano-gc-x257cqes-matte-black",
+  "lg-395l-top-freezer-refrigerator-smart-inverter-compressor-linearcooling",
+  "438l-lg-top-freezer-refrigerator-gl-t652hlcm-smart-inverter-compressor-water-dispenser-silver",
+  "net-438l-top-freezer-refrigerator-smart-inverter-compressor-linearcooling",
+  "net-375l-top-freezer-refrigerator-smart-inverter-compressor",
+  "lg-1000w-5-1ch-dvd-home-theater-system-bluetooth",
+  "lg-xboom-2900-watts",
+  "lg-xboom-2000w-on9",
+  "hydraulic-oil-tellus-sw-m68-209l",
+  "engine-oil-rimula-r3-turbo-15w-40-20l",
+  "engine-oil-rimula-r3-turbo-12w-40",
+  "lg-led-tv-32-inch-lm550b-series-hd-led-tv-dynamic-color-enhancer-dolby-audio",
+  "lg-xboom-1100w-hi-fi-entertainment-system-with-karaoke-creator",
+  "twin-tub-washer-8-kg-roller-jet-3-wash-programs-wind-jet-dry",
+  "15kg-commercial-washing-machine-front-door",
+  "92l-1-door-refrigerator-irect-cooling-low-voltage-stabilizer110v-290v",
+  "254l-top-freezer-refrigerator-smart-inverter-compressor"
+ ]
+}
