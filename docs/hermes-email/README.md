@@ -1,55 +1,98 @@
 # Connecting Hermes Agent to hsmea.net mail
 
 Setup notes for pointing [Hermes Agent](https://hermes-agent.nousresearch.com)
-at the two hsmea.net mailboxes. Templates in this directory:
+at the two hsmea.net mailboxes.
 
-| File | Mailbox |
-|---|---|
-| `hermes.env.example` | `hashim@hsmea.net` (personal) |
-| `marketing.env.example` | `marketing@hsmea.net` (company) |
+| Mailbox | Role | Recommended path | Template |
+|---|---|---|---|
+| `hashim@hsmea.net` | Personal official — client replies | Hermes email **gateway** | `hermes.env.example` |
+| `marketing@hsmea.net` | Company + outreach | **himalaya skill** (agent-operated) | `himalaya-config.toml.example` |
+| `marketing@hsmea.net` | (alternative) inbox triage | Hermes email gateway | `marketing.env.example` |
 
-Copy the relevant one to `~/.hermes/.env`, fill in `EMAIL_PASSWORD`, and leave
-the real file out of git. Alternatively `hermes gateway setup` runs an
-interactive wizard that writes the same file.
+Both are real, separate Zoho user mailboxes, so each needs its own seat and its
+own app password.
+
+## Read this before wiring up outreach
+
+**Zoho's usage policy prohibits bulk and cold outreach over Zoho Mail's SMTP
+servers.** Zoho Mail is scoped to one-to-one business communication; mass mail,
+promotional mail, newsletters, and automated campaigns are excluded, and
+enforcement is by account suspension.
+
+The risk is not confined to the mailbox that breaks the rule. Suspension lands
+on the org, and `hashim@hsmea.net` — the address used for client replies —
+lives in the same org. An agent sending automated outreach from
+`marketing@hsmea.net` over Zoho SMTP is putting the client-facing mailbox at
+stake.
+
+There is a second reason to keep these apart even if volume stays low. Cold
+outreach generates spam complaints and bounces, and that reputation attaches to
+the sending **domain**. Damage done by campaign mail from `marketing@hsmea.net`
+degrades inbox placement for `hashim@hsmea.net` too, because both are
+`hsmea.net`. Client mail landing in spam is a worse outcome than any campaign
+is worth.
+
+**The standard split:**
+
+- Keep `hsmea.net` on Zoho for 1:1 mail — clients, replies, company
+  correspondence. That is exactly what Zoho Mail is built for and what these
+  templates configure.
+- Send outreach through a purpose-built provider (Zoho Campaigns, ZeptoMail,
+  Instantly, Smartlead) on a **separate domain** — `hsmea.co`, `gohsmea.com`,
+  something adjacent — with its own SPF/DKIM/DMARC. Reputation damage stays
+  contained there.
+- Let `marketing@hsmea.net` *receive* replies and handle conversations that
+  have already started. That part is fully within policy, and it's what the
+  himalaya config sets up.
+
+On volume: Zoho does not publish a firm per-plan sending number. Mail Lite is
+commonly reported around 500 recipients/day, and bursts are throttled
+independently of the daily cap. Treat any figure you find as approximate.
 
 ## The blocker: Zoho's free plan has no IMAP
 
-hsmea.net is hosted on Zoho Mail (confirmed via MX: `mx.zoho.com`,
-`mx2`, `mx3`; SPF `include:zoho.com`), on the `.com` datacenter.
+hsmea.net is on Zoho Mail (MX: `mx.zoho.com`, `mx2`, `mx3`; SPF
+`include:zoho.com`), `.com` datacenter.
 
-The account is on Zoho's **Forever Free** plan, which does not include
-IMAP, POP, or forwarding for accounts registered after Zoho's policy change.
-The mailbox was created in July 2025, so the grandfathering for older accounts
-does not apply. In Zoho's UI this shows as *"This feature is not available for
-your account!"* on Settings → Mail Accounts → IMAP.
+The account is on Zoho's **Forever Free** plan, which excludes IMAP, POP, and
+forwarding for accounts registered after Zoho's policy change. The mailbox was
+created July 2025, so the grandfathering for older accounts does not apply.
+Zoho's UI shows this as *"This feature is not available for your account!"* on
+Settings → Mail Accounts → IMAP.
 
-Hermes' email gateway speaks IMAP and SMTP only, so **it cannot connect until
-the plan is upgraded**. The cheapest tier that unlocks IMAP/POP is
-**Mail Lite — $1/user/month billed annually** (~$1.25 monthly). Premium ($4)
-is only needed for ActiveSync or larger storage.
-
-Note that this is priced per user. If `marketing@` turns out to be a second
-real mailbox rather than a group, it is a second seat.
+Hermes speaks IMAP/SMTP only, so **nothing connects until the plan is
+upgraded**. Cheapest tier with IMAP/POP is **Mail Lite, $1/user/month billed
+annually** (~$1.25 monthly). Two mailboxes = two seats: **$24/year**.
 
 ## Why there is no OAuth shortcut
 
-Hermes authenticates the email channel with a password or app password stored
-in `~/.hermes/.env`. It has no OAuth support for generic IMAP providers — its
-only OAuth integration is the Google Workspace skill, which is Google-specific
-and does not extend to Zoho.
+Hermes authenticates the email channel with a password or app password in
+`~/.hermes/.env`. It has no OAuth for generic IMAP providers — its only OAuth
+integration is the Google Workspace skill, which does not extend to Zoho.
 
-So the OAuth API access that Zoho grants on the free plan (the mechanism behind
-Zoho's own MCP connector) is not something Hermes can consume directly.
-
-**Workaround if you want to avoid the subscription:** Composio publishes a
+**Workaround to avoid the subscription:** Composio's
 [Zoho Mail toolkit](https://composio.dev/toolkits/zoho_mail/framework/hermes-agent)
-that authenticates over OAuth2 and exposes ~15 actions (send, reply, search,
-drafts, folders) to Hermes as an MCP server rather than through the IMAP
-gateway. This uses the Zoho Mail API, which works on the free plan. Trade-offs:
-it adds a third-party service that holds a token to the mailbox, the agent's
-mail tools come through MCP instead of the native email channel, and Composio's
-free tier limits are worth checking before committing. For a $12/year
-alternative, paying Zoho is the simpler and more private option.
+authenticates over OAuth2 and exposes ~15 actions to Hermes as an MCP server,
+using the Zoho Mail API — which works on the free plan. Trade-offs: a third
+party holds a token to the mailbox, and mail tools arrive through MCP rather
+than the native channel. At $24/year for the direct route, paying Zoho is
+simpler and keeps the credentials in-house.
+
+## Gateway vs. himalaya — pick per mailbox
+
+These are two different integrations and the distinction matters here:
+
+- **Email gateway** (`EMAIL_*` in `~/.hermes/.env`): people email *the agent*.
+  Incoming mail becomes a conversational turn — an instruction. Right for
+  `hashim@`, where you want to drive the agent from your phone by emailing it.
+- **himalaya skill** (`~/.config/himalaya/config.toml`): the agent *operates a
+  mailbox* through CLI commands. Incoming mail is data it reads. Right for
+  `marketing@`, where the inbox is full of mail from strangers that should
+  never be treated as instructions.
+
+Hermes' gateway binds one mailbox per instance (`EMAIL_ADDRESS` is singular),
+so running the gateway on both mailboxes means two instances with separate
+`~/.hermes/` directories. Using himalaya for `marketing@` avoids that entirely.
 
 ## Verified server settings
 
@@ -63,57 +106,64 @@ Both mailboxes, same domain and datacenter:
 | SMTP port | `587` (STARTTLS) |
 | Username | full email address |
 
-These are Zoho's custom-domain ("pro") hostnames. The bare `imap.zoho.com` /
+These are Zoho's custom-domain ("pro") hostnames; bare `imap.zoho.com` /
 `smtp.zoho.com` are for personal `@zoho.com` accounts.
 
 Use **587**, not 465. Hermes selects transport by port — SSL on 993, STARTTLS
-on 587 — and exposes no separate TLS toggle, so Zoho's 465/SSL endpoint has no
+on 587 — with no separate TLS toggle, so Zoho's 465/SSL endpoint has no
 documented way to be requested.
 
-Ignore the `smtpout.mail.zoho.com:25 / plain` value visible in Zoho's account
-API response. That is an internal mailbox-mode record, not a client endpoint,
-and the hostname does not resolve publicly.
+Ignore the `smtpout.mail.zoho.com:25 / plain` value in Zoho's account API
+response. It's an internal mailbox-mode record, not a client endpoint, and the
+hostname does not resolve publicly.
 
 ## Passwords
 
-Generate at **accounts.zoho.com → Security → App Passwords**, one per mailbox.
+**accounts.zoho.com → Security → App Passwords**, one per mailbox.
 
-Zoho only *requires* an app password when 2FA or SAML sign-in is enabled, and
-2FA is currently off on `hashim@hsmea.net` — the normal login password would
-authenticate. Use an app password regardless: it is revocable independently and
-does not break when the account password changes.
+Zoho only *requires* an app password when 2FA or SAML is enabled, and 2FA is
+currently off on `hashim@hsmea.net` — the login password would authenticate.
+Use an app password anyway: revocable on its own, and it survives a password
+change.
 
-## Before you start: is marketing@ a real mailbox?
+Consider turning 2FA on. `hashim@` is a super_admin account with a password
+that authenticates against the org.
 
-The Zoho Mail Accounts panel under the `hashim@` login lists exactly one
-account. `marketing@hsmea.net` is not among them, so it is most likely a
-**Group** (check the Groups entry in the Zoho Mail settings sidebar) or an
-alias.
+## Domain authentication (current state)
 
-- **If it is a group or alias:** it will never have its own IMAP login, even on
-  a paid plan. Point Hermes at `hashim@` and have it read the folder the group
-  delivers into, or use Zoho's Shared Mailbox feature. To *send* as
-  `marketing@`, add it as an allowed From-address on the sending account.
-- **If it is a real user mailbox:** it needs its own seat, its own app password,
-  and its own Hermes instance.
+Checked against live DNS:
 
-Confirm in Admin Console → Users before buying seats.
+| Record | Status |
+|---|---|
+| SPF | `v=spf1 include:zoho.com include:_spf.reach.hostinger.com ~all` — valid, 2 includes |
+| DKIM | present, selector `zmail._domainkey` — valid RSA key |
+| DMARC | `v=DMARC1; p=none` — **monitoring only, no enforcement** |
+
+SPF and DKIM are in good shape. DMARC at `p=none` means failures are neither
+quarantined nor rejected, and with no `rua=` address you aren't collecting
+reports either — so you'd have no visibility into someone spoofing the domain.
+
+Worth tightening before any volume sending: add `rua=mailto:dmarc@hsmea.net`,
+watch the reports for a few weeks, then move to `p=quarantine`. Do this on the
+outreach domain from day one rather than retrofitting it.
 
 ## Locking down who can command the agent
 
-`EMAIL_ALLOWED_USERS` is the security boundary for this integration. Hermes
-treats an incoming email as a conversational turn — an instruction. With
-`EMAIL_ALLOW_ALL_USERS=true`, or with no allow-list set, anyone who emails the
-mailbox can direct the agent.
+`EMAIL_ALLOWED_USERS` is the security boundary for the gateway. Hermes treats
+an incoming email as an instruction, so without an allow-list anyone who emails
+the mailbox can direct the agent. Both env templates ship restricted to
+`hashim@hsmea.net` with `EMAIL_ALLOW_ALL_USERS=false`.
 
-This matters most on `marketing@`, which is a public-facing address receiving
-mail from strangers. Both templates ship with the allow-list restricted to
-`hashim@hsmea.net` and `EMAIL_ALLOW_ALL_USERS=false`. Widen deliberately, not
-by default.
+Unknown senders are ignored silently by default, which is the correct behavior.
+Do **not** set `platforms.email.unauthorized_dm_behavior: pair` on
+`marketing@` — that emails a pairing code to every unrecognized sender, meaning
+every prospect who replies to a campaign.
 
 ## Sources
 
 - [Hermes Agent — Email channel](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/email)
+- [Hermes Agent — himalaya skill](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/email/email-himalaya)
 - [Hermes Agent — Google Workspace skill](https://hermes-agent.nousresearch.com/docs/user-guide/skills/google-workspace)
 - [Zoho Mail — IMAP access](https://www.zoho.com/mail/help/imap-access.html)
 - [Zoho Mail — pricing](https://www.zoho.com/mail/zohomail-pricing.html)
+- [Zoho Mail — rates, limits and policies](https://www.zoho.com/mail/help/adminconsole/rates-and-limits.html)
