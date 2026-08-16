@@ -1,0 +1,5 @@
+# Never commit real credentials — only *.example templates are tracked
+.env
+.env.*
+*.env
+!*.example
